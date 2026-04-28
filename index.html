@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>娜比的歌單 📻</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        :root {
+            --primary: #8b5cf6; /* 紫色，用於按鈕漸層和框框 */
+            --bg: #d8cdfa; /* 妳指定的純淨亮紫色背景 */
+            --text-main: #2d0e5e; /* 超深紫色文字，確保亮背景下清晰 */
+            --text-song: #4c1d95; /* 深紫色文字，用於歌名 */
+            --card: #ffffff;
+            --song-border: #c4b5fd; /* 歌名框框顏色 */
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg); /* 純淨亮紫色背景 */
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+        }
+
+        header { text-align: center; margin-bottom: 25px; }
+        h1 { color: white; font-size: 2rem; text-shadow: 2px 2px 4px rgba(45, 14, 94, 0.4); font-weight: bold; }
+
+        .search-box { 
+            width: 100%; max-width: 500px; padding: 14px 22px; border-radius: 30px; 
+            border: 3px solid white; outline: none; margin-bottom: 25px; 
+            background: rgba(255,255,255,0.95); box-sizing: border-box; 
+            color: var(--text-main); font-weight: 500;
+        }
+        .search-box::placeholder { color: #b794f4; opacity: 0.8; }
+
+        .lucky-card { 
+            width: 100%; max-width: 500px; background: var(--card); border-radius: 25px; 
+            padding: 25px; margin-bottom: 35px; text-align: center; 
+            border: 5px solid white; box-shadow: 0 6px 20px rgba(45, 14, 94, 0.1); 
+        }
+
+        .lucky-title { font-weight: bold; color: var(--text-main); font-size: 1.1rem; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+        .lucky-btn { 
+            background: linear-gradient(135deg, #a78bfa 0%, #c4b5fd 100%); 
+            color: white; border: 2px solid white; padding: 12px 28px; border-radius: 30px; 
+            font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+            font-size: 1rem;
+        }
+        .lucky-btn:hover { transform: scale(1.05); box-shadow: 0 6px 15px rgba(139, 92, 246, 0.4); }
+
+        #res { margin-top: 20px; font-weight: bold; min-height: 55px; }
+        .res-box { 
+            color: white; font-size: 1.4rem; background: var(--primary); 
+            padding: 7px 18px; border-radius: 12px; display: inline-block; 
+            margin-top: 10px; border: 2px solid white; box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        .res-text-small { font-size: 1rem; color: var(--text-main); opacity: 0.9; margin-top: 8px; }
+
+        .section { width: 100%; max-width: 850px; margin-bottom: 35px; }
+        .title { 
+            font-size: 1.15rem; font-weight: bold; margin-bottom: 18px; color: var(--text-main); 
+            background: white; display: inline-block; padding: 7px 22px; border-radius: 20px; 
+            border: 2.5px solid #e9e4ff; box-shadow: 0 3px 6px rgba(0,0,0,0.05); 
+        }
+
+        .grid { display: flex; flex-wrap: wrap; gap: 9px; }
+        .item { 
+            background: var(--card); border: 2px solid var(--song-border); color: var(--text-song); 
+            padding: 8px 16px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; 
+            transition: 0.2s;
+        }
+        .item:hover { transform: scale(1.08); background: #fdfbff; border-color: var(--primary); }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.7rem; }
+            .grid { gap: 7px; }
+            .item { font-size: 0.88rem; padding: 7px 13px; }
+            .section { margin-bottom: 25px; }
+        }
+
+        footer { padding: 30px 20px; color: white; font-size: 0.8rem; text-align: center; width: 100%; margin-top: auto; opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <header><h1>💜 娜比的歌單 📻</h1></header>
+    <input type="text" class="search-box" id="find" placeholder="搜尋歌名... 🔍 (e.g. 七里香 / 周子瑜)" onkeyup="search()">
+    <div class="lucky-card">
+        <div class="lucky-title">🔮 ✨ 幸運水晶球點歌 ✨ 🎵</div>
+        <button class="lucky-btn" onclick="draw()">🎶 點我抽取幸運歌曲 ✨</button>
+        <div id="res"></div>
+    </div>
+
+    <div class="section">
+        <div class="title">🍬 甜歌系列 Sweet</div>
+        <div class="grid">
+            <span class="item">奶茶加糖</span><span class="item">喂豬</span><span class="item">妮妮</span><span class="item">女孩</span><span class="item">不靈不靈</span><span class="item">有何不可</span><span class="item">Call Call</span><span class="item">一笑傾城</span><span class="item">告白氣球</span><span class="item">童話裡有什麼</span><span class="item">公主殿下</span><span class="item">好像掉進愛情海裡</span><span class="item">只想把你偷偷藏好</span><span class="item">有你在</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="title">🎤 Rap 系列</div>
+        <div class="grid">
+            <span class="item">幹大事</span><span class="item">愛情的大壞蛋</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="title">📀 經典老歌 Classic</div>
+        <div class="grid">
+            <span class="item">傘下</span><span class="item">十年</span><span class="item">趁早</span><span class="item">一言難盡</span><span class="item">曲終人散</span><span class="item">特別的人</span><span class="item">七里香</span><span class="item">春泥</span><span class="item">讓我留在你身邊</span><span class="item">青蘋果樂園</span><span class="item">蝴蝶飛呀</span><span class="item">一千個傷心的理由</span><span class="item">海波浪</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="title">🎬 偶像劇/電影 OST</div>
+        <div class="grid">
+            <span class="item">24小時瘋狂</span><span class="item">別問我</span><span class="item">北極星的眼淚</span><span class="item">誤會</span><span class="item">原來</span><span class="item">那些年</span><span class="item">刻在我心底的名字</span><span class="item">怎麼了</span><span class="item">愛轉角</span><span class="item">愛不單行</span><span class="item">兩個人</span><span class="item">無解呦</span><span class="item">風之諾言</span><span class="item">煙火星辰</span><span class="item">無名之輩</span><span class="item">都是你害的</span><span class="item">後來的我們</span><span class="item">要替我幸福</span><span class="item">當你孤單你會想起誰</span><span class="item">擋不住的太陽</span><span class="item">第一個想到你</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="title">🎵 其他中文流行 Mandarin</div>
+        <div class="grid">
+            <span class="item">誰</span><span class="item">雨</span><span class="item">藍</span><span class="item">淘汰</span><span class="item">嘉賓</span><span class="item">房間</span><span class="item">揣摩</span><span class="item">之間</span><span class="item">步步</span><span class="item">說謊</span><span class="item">演員</span><span class="item">不容易</span><span class="item">被忘錄</span><span class="item">講真的</span><span class="item">大貔貅</span><span class="item">孤勇者</span><span class="item">365天</span><span class="item">無解呦</span><span class="item">借一場雨</span><span class="item">好的事情</span><span class="item">修煉愛情</span><span class="item">可以不是你</span><span class="item">你放下了嗎</span><span class="item">只是太愛你</span><span class="item">別說沒愛過</span><span class="item">畢際深愛過</span><span class="item">散場的擁抱</span><span class="item">愛過你這件事</span><span class="item">我應該去愛你</span><span class="item">那不是雪中紅</span><span class="item">終於了解自由</span><span class="item">幸福了然後呢</span><span class="item">暫時的男朋友</span><span class="item">我是真的愛上你</span><span class="item">最美不過初相見</span><span class="item">傷心的人別聽慢歌</span><span class="item">就讓這大雨全都落下</span><span class="item">這是你期盼的長大嗎</span><span class="item">Last Dance</span><span class="item">Call Call</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="title">🎙️ 台語歌曲 Taiwanese</div>
+        <div class="grid">
+            <span class="item">天道</span><span class="item">必巡</span><span class="item">魚夢</span><span class="item">心花開</span><span class="item">心刻盤</span><span class="item">三星兩意</span><span class="item">歡喜就好</span><span class="item">上愛彼個人</span><span class="item">無聲的情歌</span><span class="item">你一直踮我心肝</span><span class="item">愛到無命不知驚</span><span class="item">若無你我欲去佗位</span><span class="item">若是當初無選擇愛你</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="title">🇰🇷 韓語流行專區 Korean</div>
+        <div class="grid">
+            <span class="item">Eclipse-sudden shower</span><span class="item">Ss501-因為我太傻</span><span class="item">朴炯值-因為那個人是你</span><span class="item">All For You</span><span class="item">在光化門</span><span class="item">壞女人</span><span class="item">Queencard</span><span class="item">依然</span><span class="item">惠化洞</span><span class="item">Run Away</span><span class="item">因為想你</span><span class="item">Bo Peep Bo Peep</span><span class="item">Little Apple</span><span class="item">Roly Poly</span><span class="item">Mr.Mr.</span>
+        </div>
+    </div>
+
+    <footer>© 2026 Nabi's Music Box 📻 | 願音樂與妳同在💜</footer>
+
+    <script>
+        // 搜尋功能
+        function search() {
+            var q = document.getElementById('find').value.trim().toUpperCase();
+            var items = document.getElementsByClassName('item');
+            for (var i = 0; i < items.length; i++) {
+                var txt = items[i].innerText || items[i].textContent;
+                items[i].style.display = txt.toUpperCase().indexOf(q) > -1 ? "" : "none";
+            }
+        }
+        // 幸運抽籤功能
+        function draw() {
+            var resDiv = document.getElementById('res');
+            var allSongs = document.getElementsByClassName('item');
+            resDiv.innerHTML = "⏳ 命運選歌中...💜";
+            setTimeout(function() {
+                var pick = allSongs[Math.floor(Math.random() * allSongs.length)].innerText;
+                resDiv.innerHTML = "<div class='lucky-title'>妳今天的幸運歌曲適合聽：</div><span class='res-box'>『 " + pick + " 』</span><br><div class='res-text-small'>✨ 快跟娜比點這首歌吧 ✨</div>";
+            }, 800);
+        }
+    </script>
+</body>
+</html>
+
